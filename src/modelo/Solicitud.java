@@ -1,7 +1,6 @@
 package modelo;
 
 import java.time.LocalDateTime;
-import java.util.Random;
 
 public class Solicitud {
 
@@ -58,11 +57,6 @@ public class Solicitud {
 
     public void setEstado(EstadoSolicitud estado) {
         this.estado = estado;
-    }
-
-    private int generarId() {
-        Random random = new Random();
-        return 100000 + random.nextInt(900000);
     }
 
     public void mostrarSolicitud() {
