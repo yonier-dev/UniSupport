@@ -14,16 +14,19 @@ public class Solicitud {
     private final String descripcion;
     private EstadoSolicitud estado;
 
-    public Solicitud(int id, LocalDateTime fechaRegistro, String solicitante, TipoSolicitante tipoSolicitante,
-            TipoRequerimiento tipoRequerimiento, String descripcion, EstadoSolicitud estado) {
-        this.id = generarId();
-        this.fechaRegistro = LocalDateTime.now();
-        this.solicitante = solicitante;
-        this.tipoSolicitante = tipoSolicitante;
-        this.tipoRequerimiento = tipoRequerimiento;
-        this.descripcion = descripcion;
-        this.estado = EstadoSolicitud.PENDIENTE;
-    }
+    public Solicitud(int id, String solicitante,
+        TipoSolicitante tipoSolicitante,
+        TipoRequerimiento tipoRequerimiento,
+        String descripcion) {
+
+    this.id = id;
+    this.fechaRegistro = LocalDateTime.now();
+    this.solicitante = solicitante;
+    this.tipoSolicitante = tipoSolicitante;
+    this.tipoRequerimiento = tipoRequerimiento;
+    this.descripcion = descripcion;
+    this.estado = EstadoSolicitud.PENDIENTE;
+}
 
     public int getId() {
         return id;
