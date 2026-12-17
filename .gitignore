@@ -3,6 +3,10 @@
 *.jar
 *.war
 *.ear
+.metals/metals.lock.db
+.metals/metals.log
+.metals/metals.mv.db
+
 
 # directorios de compilacion
 out/

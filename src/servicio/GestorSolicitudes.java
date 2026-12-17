@@ -180,8 +180,30 @@ public class GestorSolicitudes {
 
     // Consulta las solicitudes por estado
     public Solicitud[] consultarPorEstado(EstadoSolicitud estado) {
-        // TODO: Implementar
-        return null;
+         if (estado == null) {
+            return new Solicitud[0];
+        }
+
+        // obtiene todas las solicitudes del árbol
+        Solicitud[] todas = this.arbol.listarInorden();
+
+        // cuenta la cantidad de cuántas coinciden con el estado solicitado
+        int cantidad = this.contarPorEstado(estado);
+
+        // se crea un nuevo array con el tamaño exacto
+        Solicitud[] resultado = new Solicitud[cantidad];
+
+        // Incrementa únicamente en las solicitudes que coinciden
+        int indice = 0;
+       
+        for (Solicitud solicitud : todas) {
+            if (solicitud.getEstado() == estado) {
+                resultado[indice] = solicitud;
+                indice++;
+            }
+        }
+
+        return resultado;
     }
 
     // Lista todas las solicitudes ordenadas por ID
@@ -199,7 +221,24 @@ public class GestorSolicitudes {
 
     // Obtiene la cantidad de solicitudes por estado
     public int contarPorEstado(EstadoSolicitud estado) {
-        // TODO: Implementar
-        return 0;
+        //Si no hay solitudes devuelve 0
+        if (estado == null) {
+            return 0;
+        }
+
+        // Obtiene todas las solicitudes almacenadas en el arbol
+        Solicitud[] todas = this.arbol.listarInorden();
+
+        int contador = 0;
+
+        // Se recorren las solicitudes y se cuentan las que coinciden con el estado
+        for (Solicitud solicitud : todas) {
+            if (solicitud.getEstado() == estado) {
+                contador++;
+            }
+        }
+
+        return contador;
+        
     }
 }
