@@ -370,7 +370,7 @@ de la Universidad del Valle.
 |---|---|
 | Yonier Vega | [@yonier-dev](https://github.com/yonier-dev) |
 | Andrés | Andros-Q |
-| Carlos | 2059817 |
+| Carlos | CarlosGuMejia |
 
 ## 🤖 Uso de inteligencia artificial
 
