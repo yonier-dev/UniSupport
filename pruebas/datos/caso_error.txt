@@ -1,23 +1,20 @@
 abc
+
 9
 
 1
 
+1
+1
 Descripcion sin nombre
-1
-1
 
 1
 Pedro Diaz
-Tipo invalido
 7
 1
+Tipo invalido
 
 2
-1
-
-2
-xyz
 1
 
 4

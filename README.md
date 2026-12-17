@@ -32,19 +32,18 @@ El proyecto tiene como objetivo aplicar los conocimientos adquiridos
 en la asignatura de Análisis y Diseño de Algoritmos I mediante la
 implementación manual de estructuras de datos en Java.
 
-## ✨ Funcionalidades previstas
+## ✨ Funcionalidades
 
 | Opción | Funcionalidad |
 |:---:|---|
 | 01 | Registrar solicitudes con identificadores únicos |
 | 02 | Buscar solicitudes por ID |
 | 03 | Atender la siguiente solicitud pendiente |
-| 04 | Cambiar el estado de una solicitud |
-| 05 | Cancelar solicitudes |
+| 04 | Marcar como resuelta una solicitud en atención |
+| 05 | Cancelar solicitudes pendientes o en atención |
 | 06 | Consultar solicitudes por estado |
 | 07 | Listar solicitudes ordenadas por ID |
 | 08 | Consultar estadísticas generales |
-| — | Persistencia local de registros |
 
 ## 🖥️ Interfaz de consola
 
@@ -79,7 +78,6 @@ implementación manual de estructuras de datos en Java.
 | Java 21 | Lenguaje de programación |
 | Git | Control de versiones |
 | GitHub | Colaboración y alojamiento del repositorio |
-| CSV | Persistencia local de solicitudes |
 | Visual Studio Code | Entorno de desarrollo |
 
 ## 🏗️ Arquitectura
@@ -94,23 +92,23 @@ flowchart TD
     B --> C[GestorSolicitudes]
     C --> D[ArbolSolicitudes]
     C --> E[ColaSolicitudes]
-    C --> F[ArchivoSolicitudes]
     D --> G[Solicitud]
     E --> G
-    F --> G
-    F --> H[(solicitudes.csv)]
 ```
 
 ### Organización del proyecto
 
 ```text
 UniSupport/
-├── datos/
-│   └── .gitkeep
 ├── pruebas/
 │   ├── PruebaArbol.java
 │   ├── PruebaCola.java
-│   └── PruebaSistema.java
+│   ├── PruebaSistema.java
+│   ├── ejecutar_pruebas.sh
+│   └── datos/
+│       ├── caso_normal.txt
+│       ├── caso_limite.txt
+│       └── caso_error.txt
 ├── src/
 │   ├── estructuras/
 │   │   ├── ArbolSolicitudes.java
@@ -140,9 +138,8 @@ UniSupport/
 | `estructuras` | Implementación de las estructuras de datos |
 | `servicio` | Coordinación de las operaciones del sistema |
 | `interfaz` | Interacción con el usuario mediante consola |
-| `persistencia` | Lectura y escritura de registros |
+| `persistencia` | Clase reservada para una futura implementación CSV |
 | `pruebas` | Verificación del funcionamiento del sistema |
-| `datos` | Almacenamiento local de solicitudes |
 
 ## 🌳 Estructuras de datos
 
@@ -253,41 +250,11 @@ stateDiagram-v2
 Las solicitudes resueltas y canceladas permanecen almacenadas
 en el árbol para conservar el historial del sistema.
 
-## 💾 Persistencia
+## 💾 Almacenamiento
 
-El sistema contempla un mecanismo de persistencia mediante
-archivos CSV, sin necesidad de utilizar una base de datos externa.
-
-```mermaid
-flowchart TD
-    A[Iniciar programa] --> B[Cargar archivo CSV]
-    B --> C[Reconstruir ABB]
-    B --> D[Reconstruir cola FIFO]
-    C --> E[GestorSolicitudes]
-    D --> E
-    E --> F[Operaciones del usuario]
-    F --> G[Actualizar estructuras]
-    G --> H[Guardar archivo CSV]
-```
-
-La persistencia permitirá:
-
-- Recuperar las solicitudes al iniciar el programa.
-- Conservar los identificadores originales.
-- Mantener las fechas y estados de los registros.
-- Restaurar el orden original de atención.
-- Guardar automáticamente las modificaciones.
-
-Los registros se almacenarán localmente en:
-
-`datos/solicitudes.csv`
-
-Este archivo estará excluido del control de versiones mediante
-`.gitignore`.
-
-La escritura completa del archivo tiene una complejidad Θ(n)
-para registros de tamaño acotado, adicional al costo de las
-operaciones realizadas en memoria.
+Las solicitudes se guardan en memoria durante la sesión y se pierden
+al salir. La persistencia en CSV es opcional según el enunciado.
+`ArchivoSolicitudes` está presente como base para esa ampliación.
 
 ## 🚀 Ejecución
 
@@ -306,7 +273,7 @@ cd UniSupport
 
 ### Compilar
 
-Desde Linux, macOS o Git Bash, una vez completada la implementación:
+Desde la raíz del repositorio, en Linux, macOS o Git Bash:
 
 ```bash
 mkdir -p out
@@ -320,45 +287,53 @@ java -cp out Main
 ```
 
 El proyecto no requiere Maven, Gradle ni dependencias externas
-para la arquitectura propuesta.
+para compilar y ejecutar la aplicación.
+
+### Formato de entrada
+
+Escribe una opción del menú y pulsa Intro. Al terminar una operación,
+pulsa Intro para volver al menú. La opción `0` cierra la sesión.
+
+- **Registro (1)**. Introduce una línea por campo, en este orden: nombre,
+  tipo de solicitante, tipo de requerimiento y descripción. El tipo de
+  solicitante es `1` estudiante, `2` profesor o `3` funcionario. El
+  requerimiento es `1` equipos, `2` conectividad, `3` plataformas,
+  `4` software o `5` otro. El sistema asigna el ID de seis dígitos.
+- **Búsqueda, resolución y cancelación (2, 4 y 5)**. Introduce el ID
+  numérico que mostró el sistema al registrar la solicitud.
+- **Consulta por estado (6)**. Introduce `1` para pendiente, `2` para
+  en atención, `3` para resuelta o `4` para cancelada.
 
 ## 🧪 Pruebas
 
-Se realizarán pruebas individuales de las estructuras de datos
-y pruebas de integración del sistema.
+Ejecuta desde la raíz del repositorio:
 
-| Archivo | Propósito |
+```bash
+bash pruebas/ejecutar_pruebas.sh
+```
+
+| Prueba | Resultado con Java 21 |
 |---|---|
-| `PruebaArbol.java` | Verificar las operaciones del ABB |
-| `PruebaCola.java` | Verificar el comportamiento FIFO |
-| `PruebaSistema.java` | Verificar la integración de los módulos |
+| `PruebaCola` | 16 de 16 comprobaciones correctas |
+| `PruebaArbol` | 14 de 14 comprobaciones correctas |
+| `PruebaSistema` | 32 de 32 comprobaciones correctas |
 
-### Casos de prueba previstos
+El script guarda las salidas en `pruebas/evidencias/`. Los tres casos
+de consola (normal, límite y error) pasaron con Java 21. El script
+comprueba mensajes esperados y la salida normal del menú. Devuelve un
+código distinto de cero si alguna ejecución falla o falta un mensaje
+esperado.
 
-- Inserción en un árbol vacío.
-- Inserción de identificadores duplicados.
-- Búsqueda de solicitudes existentes e inexistentes.
-- Recorrido ordenado del ABB.
-- Atención de solicitudes mediante FIFO.
-- Cancelación de solicitudes pendientes.
-- Validación de transiciones de estados.
-- Recuperación de registros después de reiniciar.
+## 📌 Estado de la entrega
 
-## 📌 Estado del desarrollo
+Las ocho operaciones requeridas están conectadas al menú. El árbol
+binario de búsqueda y la cola FIFO están implementados con nodos
+propios. Los controles de identificadores inexistentes, duplicados y
+transiciones inválidas se cubren en las pruebas de las clases Java.
 
-- [x] Creación del repositorio
-- [x] Definición de la arquitectura
-- [x] Modelo de solicitudes
-- [x] Enumeraciones
-- [x] Interfaz base de consola
-- [ ] Implementación del ABB
-- [ ] Implementación de la cola enlazada
-- [ ] Implementación del gestor
-- [ ] Integración de la interfaz
-- [ ] Persistencia de registros
-- [ ] Pruebas unitarias
-- [ ] Pruebas de integración
-- [ ] Documentación final
+- [ ] Incorporar el informe final en PDF elaborado por el equipo. El
+      informe debe incluir diseño, análisis temporal y de memoria,
+      evidencias de pruebas, conclusiones y declaración del uso de IA.
 
 ## 🔀 Control de versiones
 
@@ -407,8 +382,9 @@ La implementación de las estructuras de datos y la comprensión
 de los algoritmos son responsabilidad de los integrantes
 del equipo.
 
-El uso de estas herramientas se documentará conforme a los
-lineamientos establecidos para el proyecto académico.
+Se usó Codex para revisar el cumplimiento, ejecutar las pruebas y
+actualizar este README. El equipo debe revisar e incluir estos aportes
+en su declaración de uso de IA en el informe final.
 
 ## 📄 Licencia
 
