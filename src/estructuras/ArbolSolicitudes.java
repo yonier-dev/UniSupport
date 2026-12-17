@@ -81,9 +81,9 @@ public class ArbolSolicitudes {
             if (id < actual.solicitud.getId()) {
 
                 // verifica si el hijo izquierdo esta vacio
-                if(this.izquierdo ==null ){
+                if(actual.izquierdo ==null ){
                     // si esta vacio se debe crear el nuevo nodo izquierdo
-                    this.izquierdo = new Nodo(solicitud);//Creo nuevo nodo ala izq con nueva solicitud
+                    actual.izquierdo = new Nodo(solicitud);//Creo nuevo nodo ala izq con nueva solicitud
                     this.cantidad++;//Incrementa cantidad de solicitudes
                     return true;//Para indicar que la solicitud fue ingresada correctamente
                 }else{
@@ -95,9 +95,9 @@ public class ArbolSolicitudes {
             } else if (id > actual.solicitud.getId()) {
 
                 // verifica si el hijo derecho esta vacio
-                if(this.derecho ==null ){
+                if(actual.derecho ==null ){
                     // si esta vacio se debe crear el nuevo nodo derecho
-                    this.derecho = new Nodo(solicitud);//Creo nuevo nodo ala der con nueva solicitud
+                    actual.derecho = new Nodo(solicitud);//Creo nuevo nodo ala der con nueva solicitud
                     this.cantidad++;//Incrementa cantidad de solicitudes
                     return true;//Para indicar que la solicitud fue ingresada correctamente
                 }else{
