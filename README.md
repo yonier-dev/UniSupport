@@ -395,7 +395,7 @@ de la Universidad del Valle.
 |---|---|
 | Yonier Vega | [@yonier-dev](https://github.com/yonier-dev) |
 | Andrés | Por completar |
-| Tercer integrante | Por completar |
+| Carlos Gutierrez | 2059817 | carlos.humberto.gutierrez@correounivalle.edu.co
 
 ## 🤖 Uso de inteligencia artificial
 
