@@ -1,0 +1,49 @@
+# archivos compilados de java
+*.class
+*.jar
+*.war
+*.ear
+
+# directorios de compilacion
+out/
+bin/
+build/
+target/
+
+# configuraciones de editores e ide
+.vscode/
+.metals/
+.bloop/
+.bsp/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# archivos temporales
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# archivos de registro
+*.log
+logs/
+hs_err_pid*
+replay_pid*
+
+# variables de entorno
+.env
+.env.*
+!.env.example
+
+# archivos de persistencia local
+datos/*
+!datos/.gitkeep
