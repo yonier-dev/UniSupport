@@ -158,19 +158,19 @@ public class GestorSolicitudes {
         // Buscar la solicitud en el árbol
         Solicitud solicitud = this.buscarSolicitud(id);
 
-        // Verificar que exista y esté pendiente
+        // Verificar que exista y que no este cerrada (Resuelta o Cancelada)
         if (solicitud == null ||
-            solicitud.getEstado() != EstadoSolicitud.PENDIENTE) {
+            solicitud.getEstado() == EstadoSolicitud.RESUELTA ||
+            solicitud.getEstado() == EstadoSolicitud.CANCELADA) {
             return false;
         }
 
-        // Se retira de la cola de pendientes
-        boolean eliminada = this.cola.eliminar(id);
-
-        // Si no se encontró en la cola ,no hay que modificar su estado
-        if (!eliminada) {
-            return false;
-        }
+        if (solicitud.getEstado() == EstadoSolicitud.PENDIENTE) {
+            boolean eliminada = this.cola.eliminar(id);
+            if (!eliminada) {
+                return false;
+            }
+        }    
 
         // se actualiza el estado de la solicitud
         solicitud.setEstado(EstadoSolicitud.CANCELADA);
