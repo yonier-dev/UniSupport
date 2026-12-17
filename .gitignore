@@ -51,3 +51,6 @@ replay_pid*
 # archivos de persistencia local
 datos/*
 !datos/.gitkeep
+# configuraciones locales de editores
+.metals/
+.vscode/
