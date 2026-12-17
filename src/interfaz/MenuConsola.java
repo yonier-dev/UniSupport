@@ -112,7 +112,7 @@ public class MenuConsola {
                     break;
 
                 case 3:
-                    System.out.println("Atender siguiente");
+                    System.out.println("Atender siguiente solicitud");
 
                     Solicitud atendida = objGestor.atenderSiguiente();
 
@@ -184,7 +184,7 @@ public class MenuConsola {
                     break;
 
                 case 7:
-                    System.out.println("Listar solicitudes");
+                    System.out.println("Listar solicitudes por orden de ID");
                     Solicitud[] solicitudesList = objGestor.listarSolicitudes();
                     if(solicitudesList.length==0){
                         System.out.println("No hay solicitudes registradas en el sistema.");
