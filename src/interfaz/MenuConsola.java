@@ -56,8 +56,6 @@ public class MenuConsola {
 
                     System.out.println("Ingresa el nombre de usuario");
                     String name = scanner.nextLine();
-                    System.out.println("Escribe una breve descripcion del problema que requieres solucionar");
-                    String description=scanner.nextLine();
                     System.out.println("Que tipo de solicitante eres?");
                     System.out.println("Selecciona 1 si eres ESTUDIANTE");
                     System.out.println("Selecciona 2 si eres PROFESOR");
@@ -72,7 +70,8 @@ public class MenuConsola {
                     System.out.println("Selecciona 5 si es OTRO");
                     int typeRequeri = scanner.nextInt();
                     scanner.nextLine();
-                    
+                    System.out.println("Escribe una breve descripcion del problema que requieres solucionar");
+                    String description=scanner.nextLine();
 
                     //Ejemplo
                      Solicitud nueva = objGestor.registrarSolicitud(
