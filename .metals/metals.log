@@ -15369,3 +15369,56 @@ ADVERTENCIA: Unmatched cancel notification for request id 27586
 2026.12.17 02:00:02 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
 2026.12.17 02:00:02 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
 2026.12.17 02:00:03 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
+2026.12.17 02:08:23 INFO  Shutting down server
+2026.12.17 02:08:23 INFO  Memory monitor stopped
+2026.12.17 02:08:23 INFO  shutting down Metals
+2026.12.17 02:08:23 INFO  Exiting server
+2026.12.17 08:54:05 INFO  Started: Metals version 1.6.9 in folders 'C:\Users\pipec\Desktop\Java\UniSupport' for client Visual Studio Code 1.151.0.
+2026.12.17 08:54:05 INFO  Memory monitor started
+2026.12.17 08:54:07 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.17 08:54:07 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+2026.12.17 08:54:08 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+2026.12.17 08:54:08 WARN  no build tool detected in workspace 'C:\Users\pipec\Desktop\Java\UniSupport'. The most common cause for this problem is that the editor was opened in the wrong working directory, for example if you use sbt then the workspace directory should contain build.sbt. 
+2026.12.17 08:54:08 WARN  Build server is not auto-connectable.
+2026.12.17 08:54:08 WARN  no build target for: C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java
+2026.12.17 08:54:08 WARN  no build target for: C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java
+2026.12.17 08:54:08 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+2026.12.17 08:54:08 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+2026.12.17 08:54:10 INFO  time: code lens generation in 1.53s
+2026.12.17 08:57:29 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+2026.12.17 08:57:31 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+dic. 17, 2026 8:57:42 A. M. org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFORMACIÓN: Unsupported notification method: $/setTrace
+2026.12.17 08:57:58 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+2026.12.17 08:57:58 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+2026.12.17 08:58:03 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+2026.12.17 08:58:03 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+2026.12.17 08:58:05 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+dic. 17, 2026 8:58:05 A. M. org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+ADVERTENCIA: Unmatched cancel notification for request id 22
+2026.12.17 08:58:05 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+2026.12.17 08:58:05 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\servicio\GestorSolicitudes.java. Using fallback presentation compiler.
+2026.12.17 08:58:08 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
+2026.12.17 08:58:08 WARN  no build target for: C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java
+2026.12.17 08:58:08 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
+dic. 17, 2026 8:58:09 A. M. org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+ADVERTENCIA: Unmatched cancel notification for request id 29
+2026.12.17 08:58:08 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
+2026.12.17 08:58:09 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
+2026.12.17 08:58:09 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
+2026.12.17 08:58:29 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
+2026.12.17 08:58:29 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
+2026.12.17 08:58:32 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
+2026.12.17 08:59:05 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
+2026.12.17 08:59:21 INFO  Shutting down server
+2026.12.17 08:59:21 INFO  Memory monitor stopped
+2026.12.17 08:59:21 INFO  shutting down Metals
+2026.12.17 08:59:21 INFO  Exiting server
+2026.12.17 09:00:14 INFO  Started: Metals version 1.6.9 in folders 'C:\Users\pipec\Desktop\Java\UniSupport' for client Visual Studio Code 1.151.0.
+2026.12.17 09:00:14 INFO  time: initialize in 0.33s
+2026.12.17 09:00:14 INFO  Memory monitor started
+2026.12.17 09:00:16 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.17 09:00:16 INFO  no build target found for C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java. Using fallback presentation compiler.
+2026.12.17 09:00:17 WARN  no build tool detected in workspace 'C:\Users\pipec\Desktop\Java\UniSupport'. The most common cause for this problem is that the editor was opened in the wrong working directory, for example if you use sbt then the workspace directory should contain build.sbt. 
+2026.12.17 09:00:17 WARN  Build server is not auto-connectable.
+2026.12.17 09:00:17 WARN  no build target for: C:\Users\pipec\Desktop\Java\UniSupport\src\interfaz\MenuConsola.java

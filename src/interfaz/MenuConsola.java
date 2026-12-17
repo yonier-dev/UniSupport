@@ -17,6 +17,9 @@ public class MenuConsola {
     private static final String ROJO = "\033[91m";
     private static final String GRIS = "\033[90m";
 
+    //Es una variable de scope global que sirve como apoyo para lo que se muestra en pantalla
+    private static int registrados=0;
+
     public static void menu() {
 
         //variable de scanner para leer la entrada del usuario
@@ -46,20 +49,41 @@ public class MenuConsola {
             int opcion = scanner.nextInt();
             scanner.nextLine();
 
+            
             switch (opcion) {
 
                 case 1:
                     System.out.println("Registrar solicitud");
+
+                    System.out.println("Ingresa el nombre de usuario");
+                    String name = scanner.nextLine();
+                    System.out.println("Escribe una breve descripcion del problema que requieres solucionar");
+                    String description=scanner.nextLine();
+                    System.out.println("Que tipo de solicitante eres?");
+                    System.out.println("Selecciona 1 si eres ESTUDIANTE");
+                    System.out.println("Selecciona 2 si eres PROFESOR");
+                    System.out.println("Selecciona 3 si eres FUNCIONARIO");
+                    int typeSoli = scanner.nextInt();
+                    System.out.println("Que tipo de Requerimiento solicitas?");
+                    System.out.println("Selecciona 1 si es EQUIPOS");
+                    System.out.println("Selecciona 2 si es CONECTIVIDAD");
+                    System.out.println("Selecciona 3 si es PLATAFORMAS");
+                    System.out.println("Selecciona 4 si es SOFTWARE");
+                    System.out.println("Selecciona 5 si es OTRO");
+                    int typeRequeri = scanner.nextInt();
+                    
+
                     //Ejemplo
                      Solicitud nueva = objGestor.registrarSolicitud(
-                            "Andres",
-                         TipoSolicitante.ESTUDIANTE,
-                            TipoRequerimiento.PLATAFORMAS,
-                            "No abre el campus");
+                            name,
+                            selectTipoSolicitante(typeSoli),
+                            selectTipoRequermiento(typeRequeri),
+                            description);
 
                     if (nueva != null) {
                         System.out.println("Solicitud registrada correctamente.");
                         nueva.mostrarSolicitud();
+                        registrados++;//Incrementa 1 por que registro correctamente
                     } else {
                          System.out.println("No fue posible registrar la solicitud.");
                     }
@@ -68,28 +92,55 @@ public class MenuConsola {
 
                 case 2:
                     System.out.println("Buscar solicitud");
+                    System.out.println("Ingresa el ID de la solicitud que deseas buscar");
+                    int id = scanner.nextInt();
+                    Solicitud seekSolicitud= objGestor.buscarSolicitud(id);
+                    if(seekSolicitud==null){
+                        System.out.println("No se encontro solicitud por lo tanto debes registrarla");
+                    }else{
+                        System.out.println(
+                        "| ID: " + seekSolicitud.getId() +
+                        " | Solicitante: " + seekSolicitud.getSolicitante() +
+                        " | Tipo: " + seekSolicitud.getTipoSolicitante() +
+                        " | Requerimiento: " + seekSolicitud.getTipoRequerimiento() +
+                        " | Descripcion: " + seekSolicitud.getDescripcion() +
+                        " | Fecha: " + seekSolicitud.getFechaRegistro() +
+                        " | Estado: " + seekSolicitud.getEstado() + " |"
+                        );
+                    }
                     
                     break;
 
                 case 3:
                     System.out.println("Atender siguiente");
+
                     break;
 
                 case 4:
                     System.out.println("Cambiar estado");
+
                     break;
 
                 case 5:
                     System.out.println("Cancelar solicitud");
+
                     break;
 
                 case 6:
                     System.out.println("Consultar por estado");
+
                     break;
 
                 case 7:
                     System.out.println("Listar solicitudes");
-                    //objGestor.listarSolicitudes();
+                    Solicitud[] solicitudesList = objGestor.listarSolicitudes();
+                    if(solicitudesList.length==0){
+                        System.out.println("No hay solicitudes registradas en el sistema.");
+                    }else{
+                        for(Solicitud solicitud: solicitudesList){
+                            solicitud.mostrarSolicitud();
+                        }
+                    }
                     break;
 
                 case 8:
@@ -121,7 +172,7 @@ public class MenuConsola {
 
         System.out.println(GRIS + "--------------------------------------------------" + RESET);
 
-        System.out.println("Registradas: 0");
+        System.out.println("Registradas: "+registrados);
         System.out.println(AMARILLO + "Pendientes:  0" + RESET);
         System.out.println(AZUL + "En atencion: 0" + RESET);
         System.out.println(VERDE + "Resueltas:   0" + RESET);
@@ -158,6 +209,58 @@ public class MenuConsola {
         // Limpiar la pantalla en sistemas Unix/Linux
         System.out.print("\033[H\033[2J");
         System.out.flush();
+    }
+
+    public static TipoSolicitante selectTipoSolicitante(int option){
+        TipoSolicitante objSolicitanteType;//Almacena el tipo Solicitante que al final va devolver
+        switch (option) {
+            case 1:
+                   objSolicitanteType=TipoSolicitante.ESTUDIANTE;
+                break;
+
+            case 2:
+                  objSolicitanteType=TipoSolicitante.PROFESOR;
+                break;
+
+            case 3:
+                objSolicitanteType=TipoSolicitante.FUNCIONARIO;
+                break;
+        
+            default:
+                System.out.println("Debes seleccionar una opcion existente");
+                return null;
+        }
+        return objSolicitanteType;
+    }
+
+     public static TipoRequerimiento selectTipoRequermiento(int option){
+        TipoRequerimiento objRequerimientoType;//Almacena el tipo Solicitante que al final va devolver
+        switch (option) {
+            case 1:
+                   objRequerimientoType=TipoRequerimiento.EQUIPOS;
+                break;
+
+            case 2:
+                  objRequerimientoType=TipoRequerimiento.CONECTIVIDAD;
+                break;
+
+            case 3:
+                objRequerimientoType=TipoRequerimiento.PLATAFORMAS;
+                break;
+
+             case 4:
+                objRequerimientoType=TipoRequerimiento.SOFTWARE;
+                break;
+
+             case 5:
+                objRequerimientoType=TipoRequerimiento.OTRO;
+                break;
+        
+            default:
+                System.out.println("Debes seleccionar una opcion existente");
+                return null;
+        }
+        return objRequerimientoType;
     }
 
 }
