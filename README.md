@@ -369,7 +369,7 @@ de la Universidad del Valle.
 | Integrante | GitHub |
 |---|---|
 | Yonier Vega | [@yonier-dev](https://github.com/yonier-dev) |
-| Andrés | Por completar |
+| Andrés | Andros-Q |
 | Carlos | 2059817 |
 
 ## 🤖 Uso de inteligencia artificial
