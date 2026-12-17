@@ -18,8 +18,6 @@ public class MenuConsola {
     private static final String ROJO = "\033[91m";
     private static final String GRIS = "\033[90m";
 
-    //Es una variable de scope global que sirve como apoyo para lo que se muestra en pantalla
-    private static int registrados=0;
 
     public static void menu() {
 
@@ -34,7 +32,7 @@ public class MenuConsola {
             limpiarPantalla();
 
             // mostrar encabezado y opciones
-            mostrarEncabezado();
+            mostrarEncabezado(objGestor);
             mostrarOpciones();
 
             System.out.print(VERDE + "Seleccione una opcion: " + RESET);
@@ -86,7 +84,6 @@ public class MenuConsola {
                     if (nueva != null) {
                         System.out.println("Solicitud registrada correctamente.");
                         nueva.mostrarSolicitud();
-                        registrados++;//Incrementa 1 por que registro correctamente
                     } else {
                          System.out.println("No fue posible registrar la solicitud.");
                     }
@@ -234,7 +231,7 @@ public class MenuConsola {
         }
     }
 
-    public static void mostrarEncabezado() {
+    public static void mostrarEncabezado(GestorSolicitudes objGestor) {
 
         System.out.println(GRIS + "==================================================" + RESET);
 
@@ -243,11 +240,11 @@ public class MenuConsola {
 
         System.out.println(GRIS + "--------------------------------------------------" + RESET);
 
-        System.out.println("Registradas: "+registrados);
-        System.out.println(AMARILLO + "Pendientes:  0" + RESET);
-        System.out.println(AZUL + "En atencion: 0" + RESET);
-        System.out.println(VERDE + "Resueltas:   0" + RESET);
-        System.out.println(ROJO + "Canceladas:  0" + RESET);
+        System.out.println("Registradas: "+objGestor.obtenerTotalSolicitudes());
+        System.out.println(AMARILLO + "Pendientes:  "+objGestor.contarPorEstado(EstadoSolicitud.PENDIENTE) + RESET);
+        System.out.println(AZUL + "En atencion: "+objGestor.contarPorEstado(EstadoSolicitud.EN_ATENCION) + RESET);
+        System.out.println(VERDE + "Resueltas:   "+objGestor.contarPorEstado(EstadoSolicitud.RESUELTA) + RESET);
+        System.out.println(ROJO + "Canceladas:  "+objGestor.contarPorEstado(EstadoSolicitud.CANCELADA) + RESET);
 
         System.out.println(GRIS + "--------------------------------------------------" + RESET);
     }
