@@ -1,6 +1,10 @@
 package interfaz;
 
 import java.util.Scanner;
+import servicio.GestorSolicitudes;
+import modelo.TipoSolicitante;
+import modelo.Solicitud;
+import modelo.TipoRequerimiento;
 
 public class MenuConsola {
 
@@ -17,7 +21,9 @@ public class MenuConsola {
 
         //variable de scanner para leer la entrada del usuario
         Scanner scanner = new Scanner(System.in);
-
+       //Me comunico con el objeto gestor de solicitudes
+       GestorSolicitudes objGestor = new GestorSolicitudes();
+        
         while (true) {
 
             // limpiar pantalla para que no se muestren los datos anteriores
@@ -44,10 +50,25 @@ public class MenuConsola {
 
                 case 1:
                     System.out.println("Registrar solicitud");
+                    //Ejemplo
+                     Solicitud nueva = objGestor.registrarSolicitud(
+                            "Andres",
+                         TipoSolicitante.ESTUDIANTE,
+                            TipoRequerimiento.PLATAFORMAS,
+                            "No abre el campus");
+
+                    if (nueva != null) {
+                        System.out.println("Solicitud registrada correctamente.");
+                        nueva.mostrarSolicitud();
+                    } else {
+                         System.out.println("No fue posible registrar la solicitud.");
+                    }
+
                     break;
 
                 case 2:
                     System.out.println("Buscar solicitud");
+                    
                     break;
 
                 case 3:
@@ -68,6 +89,7 @@ public class MenuConsola {
 
                 case 7:
                     System.out.println("Listar solicitudes");
+                    //objGestor.listarSolicitudes();
                     break;
 
                 case 8:
@@ -137,4 +159,5 @@ public class MenuConsola {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
+
 }

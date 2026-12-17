@@ -50,8 +50,38 @@ public class GestorSolicitudes {
             TipoRequerimiento tipoRequerimiento,
             String descripcion) {
 
-        // TODO: Implementar
-        return null;
+        // Validacion de los datos recibidos
+        if (solicitante == null || solicitante.isBlank() ||
+            tipoSolicitante == null ||
+            tipoRequerimiento == null ||
+            descripcion == null || descripcion.isBlank()) {
+            return null;
+        }
+
+        // se Genera un ID random que no exista en el árbol
+        int id = this.generarId();
+
+        // Crear el objeto solicitud
+        Solicitud nueva = new Solicitud(
+            id,
+            solicitante,
+            tipoSolicitante,
+            tipoRequerimiento,
+            descripcion
+        );
+
+        // Intentar insertar la solicitud en el árbol
+        boolean insertada = this.arbol.insertar(nueva);
+
+        if (!insertada) {
+            return null;
+        }
+
+        // Agregar la misma solicitud a la cola de pendientes
+        this.cola.encolar(nueva);
+
+        // Retornar la solicitud registrada
+        return nueva;
     }
 
     // busca una solicitud mediante su identificador
@@ -63,8 +93,20 @@ public class GestorSolicitudes {
 
     // Atiende la siguiente solicitud pendiente
     public Solicitud atenderSiguiente() {
-        // TODO: Implementar
-        return null;
+       // Retirar la primera solicitud de la cola
+        Solicitud solicitud = this.cola.desencolar();
+
+        // Si la cola está vacía, no hay solicitudes para atender
+        if (solicitud == null) {
+            return null;
+        }
+
+        // Cambiar su estado a en atencion
+        solicitud.setEstado(EstadoSolicitud.EN_ATENCION);
+
+        // devuelve la solicitud que comenzó a atenderse
+        return solicitud;
+        
     }
 
     /// cambia el estado de una solicitud
@@ -113,8 +155,27 @@ public class GestorSolicitudes {
 
     // Cancela una solicitud
     public boolean cancelarSolicitud(int id) {
-        // TODO: Implementar
-        return false;
+        // Buscar la solicitud en el árbol
+        Solicitud solicitud = this.buscarSolicitud(id);
+
+        // Verificar que exista y esté pendiente
+        if (solicitud == null ||
+            solicitud.getEstado() != EstadoSolicitud.PENDIENTE) {
+            return false;
+        }
+
+        // Se retira de la cola de pendientes
+        boolean eliminada = this.cola.eliminar(id);
+
+        // Si no se encontró en la cola ,no hay que modificar su estado
+        if (!eliminada) {
+            return false;
+        }
+
+        // se actualiza el estado de la solicitud
+        solicitud.setEstado(EstadoSolicitud.CANCELADA);
+        return true;
+    
     }
 
     // Consulta las solicitudes por estado
@@ -125,8 +186,8 @@ public class GestorSolicitudes {
 
     // Lista todas las solicitudes ordenadas por ID
     public Solicitud[] listarSolicitudes() {
-        // TODO: Implementar
-        return null;
+       
+         return this.arbol.listarInorden();
     }
 
     // retorna la cantidad total de solicitudes registradas

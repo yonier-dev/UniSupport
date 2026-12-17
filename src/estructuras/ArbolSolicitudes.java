@@ -6,17 +6,23 @@ import modelo.Solicitud;
 // clase que representa nuestro arbol binario de busqueda
 public class ArbolSolicitudes {
 
+    // referencia al hijo izquierdo del nodo
+        private Nodo izquierdo;
+
+        // referencia al hijo derecho del nodo
+        private Nodo derecho;
+
     // clase interna que representa cada nodo del arbol
     private class Nodo {
 
         // almacena el objeto solicitud con toda su informacion
         private Solicitud solicitud;
-
         // referencia al hijo izquierdo del nodo
         private Nodo izquierdo;
 
         // referencia al hijo derecho del nodo
         private Nodo derecho;
+
 
         // constructor que recibe la solicitud que se desea almacenar
         public Nodo(Solicitud solicitud) {
@@ -53,13 +59,11 @@ public class ArbolSolicitudes {
 
         // verifica si el arbol se encuentra vacio
         if (this.raiz == null) {
-
+            //Insercion de la raiz se da porque el arbol esta vacio
             // crea un nuevo nodo y lo convierte en la raiz
-            this.raiz = new Nodo(solicitud);
-
+            this.raiz = new Nodo(solicitud);//Creo el nodo almacenando el objeto solicitud
             // aumenta en uno la cantidad de solicitudes
             this.cantidad++;
-
             // indica que la solicitud fue insertada correctamente
             return true;
         }
@@ -76,28 +80,33 @@ public class ArbolSolicitudes {
             // compara si el nuevo id es menor que el id del nodo actual
             if (id < actual.solicitud.getId()) {
 
-                // pendiente: verificar si el hijo izquierdo esta vacio
-
-                // si esta vacio se debe crear el nuevo nodo izquierdo
-
-                // aumentar la cantidad y retornar true
-
-                // si no esta vacio avanzar hacia el hijo izquierdo
+                // verifica si el hijo izquierdo esta vacio
+                if(this.izquierdo ==null ){
+                    // si esta vacio se debe crear el nuevo nodo izquierdo
+                    this.izquierdo = new Nodo(solicitud);//Creo nuevo nodo ala izq con nueva solicitud
+                    this.cantidad++;//Incrementa cantidad de solicitudes
+                    return true;//Para indicar que la solicitud fue ingresada correctamente
+                }else{
+                     // si no esta vacio avanzar hacia el hijo izquierdo
+                    actual = actual.izquierdo;
+                }
 
             // compara si el nuevo id es mayor que el id del nodo actual
             } else if (id > actual.solicitud.getId()) {
 
-                // pendiente: verificar si el hijo derecho esta vacio
-
-                // si esta vacio se debe crear el nuevo nodo derecho
-
-                // aumentar la cantidad y retornar true
-
-                // si no esta vacio avanzar hacia el hijo derecho
+                // verifica si el hijo derecho esta vacio
+                if(this.derecho ==null ){
+                    // si esta vacio se debe crear el nuevo nodo derecho
+                    this.derecho = new Nodo(solicitud);//Creo nuevo nodo ala der con nueva solicitud
+                    this.cantidad++;//Incrementa cantidad de solicitudes
+                    return true;//Para indicar que la solicitud fue ingresada correctamente
+                }else{
+                     // si no esta vacio avanzar hacia el hijo derecho
+                    actual = actual.derecho;
+                }
 
             // si no es menor ni mayor significa que los ids son iguales
             } else {
-
                 // rechaza la insercion porque el id ya existe
                 return false;
             }
@@ -123,11 +132,12 @@ public class ArbolSolicitudes {
                 return actual.solicitud;
             }
 
-            // pendiente: comparar el id buscado con el id actual
-
             // si el id es menor avanzar hacia el hijo izquierdo
-
-            // si el id es mayor avanzar hacia el hijo derecho
+            if(id < actual.solicitud.getId()){
+                actual = actual.izquierdo;//Avanza hacia el hijo izquierdo
+            }else if(id > actual.solicitud.getId()){// si el id es mayor avanzar hacia el hijo derecho
+                actual=actual.derecho;//Avanza hacia la derecha
+            }
         }
 
         // retorna null cuando no se encuentra la solicitud
@@ -135,7 +145,7 @@ public class ArbolSolicitudes {
     }
 
     // retorna todas las solicitudes ordenadas de menor a mayor id
-    public Solicitud[] listarInorden() {
+    public Solicitud[] listarInorden() {//Array con la lista de ID's ordenados
 
         // crea un arreglo con espacio para todas las solicitudes
         Solicitud[] solicitudes = new Solicitud[this.cantidad];
@@ -159,23 +169,25 @@ public class ArbolSolicitudes {
             // posicion disponible dentro del arreglo
             int indice) {
 
+                
+
         // caso base que verifica si el nodo actual no existe
         if (nodo == null) {
 
             // retorna el indice sin modificarlo
             return indice;
-        }
+        }  
 
         // pendiente: recorrer primero el subarbol izquierdo
-
+        indice =  recorrerInorden(nodo.izquierdo,solicitudes,indice);
         // actualizar el indice con el resultado de la llamada recursiva
 
         // guardar la solicitud del nodo actual en el arreglo
-
+        solicitudes[indice]= nodo.solicitud;
         // incrementar el indice para utilizar la siguiente posicion
-
+        indice++;
         // recorrer el subarbol derecho
-
+        indice = recorrerInorden(nodo.derecho,solicitudes,indice);
         // retornar la siguiente posicion disponible del arreglo
         return indice;
     }
